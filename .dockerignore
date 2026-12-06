@@ -1,0 +1,9 @@
+# Send only the server and its offline tests to the Docker build.
+*
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!auth.py
+!graph.py
+!server.py
+!test_todo.py

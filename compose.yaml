@@ -1,0 +1,29 @@
+name: microsoft-todo-mcp
+
+services:
+  todo:
+    image: microsoft-todo-mcp:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    user: "10001:10001"
+    entrypoint: ["python", "/app/server.py"]
+    command: ["serve"]
+    environment:
+      TODO_CONFIG_DIR: /data/auth
+    volumes:
+      - todo-auth:/data/auth
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777,nosuid,nodev,noexec
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    stdin_open: true
+    tty: false
+    pids_limit: 64
+
+volumes:
+  todo-auth:
