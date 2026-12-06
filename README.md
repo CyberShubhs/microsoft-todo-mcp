@@ -26,9 +26,11 @@ See the [Microsoft Entra registration guide](https://learn.microsoft.com/en-us/e
 
 ## 2. Run on Linux or macOS
 
-Clone the private repository from GitHub into a local project directory and open a terminal in the checkout. With Python 3.10 or newer, run:
+From a local project directory, clone the repository and open the checkout. With Python 3.10 or newer, run:
 
 ```bash
+git clone https://github.com/CyberShubhs/microsoft-todo-mcp.git
+cd microsoft-todo-mcp
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m unittest -v

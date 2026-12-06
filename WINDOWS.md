@@ -5,10 +5,11 @@ Use this guide for one personal Microsoft account. Docker runs the server in Lin
 ## 1. Prepare the checkout
 
 1. Install [Git for Windows](https://git-scm.com/install/windows), [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows), and [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/).
-2. Clone this private repository into a local project directory using the URL from GitHub's **Code** button. Open a **PowerShell 7** terminal in the checkout.
-3. Start Docker Desktop and ensure it uses Linux containers. Check the Docker engine and Compose, then build the image and run the offline tests:
+2. Open **PowerShell 7** in a local project directory. Start Docker Desktop with Linux containers, then clone the repository, check the Docker engine, and run the offline tests:
 
 ```powershell
+git clone https://github.com/CyberShubhs/microsoft-todo-mcp.git
+cd microsoft-todo-mcp
 docker info --format '{{.OSType}}'
 docker compose version
 .\Manage-ToDo.ps1 -Action Build
